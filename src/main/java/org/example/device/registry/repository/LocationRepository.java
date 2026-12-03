@@ -9,4 +9,6 @@ public interface LocationRepository {
     Location create(LocationRequest request, String locationId);
 
     List<Location> search(String name, String address);
+
+    Location findById(String locationId);
 }

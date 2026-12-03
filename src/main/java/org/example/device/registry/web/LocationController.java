@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 import org.example.device.registry.domain.Location;
+import org.example.device.registry.exception.DatabaseException;
 import org.example.device.registry.service.LocationService;
 import org.example.device.registry.web.dto.LocationRequest;
 import org.example.device.registry.web.dto.LocationResponse;
@@ -32,9 +33,17 @@ public class LocationController {
     @GetMapping()
     public ResponseEntity<List<LocationResponse>> search(@RequestParam(required = false) String name,
                                                          @RequestParam(required = false) String address) {
+        log.info("Received search location request name: {}, address = {}", name, address);
         List<Location> searchedLocation = locationService.search(name, address);
         var response = searchedLocation.stream().map(webMapper::toLocationResponse).toList();
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("{locationId}")
+    public ResponseEntity<LocationResponse> getById(@PathVariable String locationId) {
+        log.info("Received getById request, id: {}", locationId);
+        Location location = locationService.findById(locationId);
+        var response = webMapper.toLocationResponse(location);
+        return ResponseEntity.ok(response);
+    }
 }

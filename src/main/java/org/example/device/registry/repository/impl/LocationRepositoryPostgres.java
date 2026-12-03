@@ -13,6 +13,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Slf4j
 @Repository
@@ -73,11 +74,25 @@ public class LocationRepositoryPostgres implements LocationRepository {
                             for (int i = 0; i < params.size(); i++) {
                                 ps.setObject(i + 1, params.get(i));
                             }
-
                             return ps;
                         },
                         locationMapper
                 ).stream()
                 .toList();
+    }
+
+    @Override
+    public Location findById(String locationId) {
+        log.info("Trying to find location");
+        return jdbc.query(
+                        (Connection connection) -> {
+                            PreparedStatement ps = connection.prepareStatement(LocationQueries.FIND_BY_ID);
+                            ps.setString(1, locationId);
+                            return ps;
+                        },
+                        locationMapper
+                ).stream()
+                .findFirst()
+                .orElse(null);
     }
 }

@@ -1,11 +1,13 @@
 package org.example.device.registry.service;
 
+import lombok.SneakyThrows;
 import org.example.device.registry.domain.Location;
 import org.example.device.registry.shared.IntegrationBase;
 import org.example.device.registry.web.dto.LocationRequest;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -109,4 +111,24 @@ public class LocationServiceTest extends IntegrationBase {
         Assertions.assertEquals(3, searchedLocations.size());
     }
 
+    @SneakyThrows
+    @Test
+    void shouldReturnLocationWhenLocationForGivenIdExist() {
+        // given
+        LocationRequest locationRequest = sampleLocation();
+        Location location = locationService.create(locationRequest);
+
+        // when
+        var searchedLocation = locationService.findById(location.getLocationId());
+
+        // then
+        Assertions.assertEquals(location.getLocationId(), searchedLocation.getLocationId());
+    }
+
+    @SneakyThrows
+    @Test
+    void shouldReturn404WhenIsNotFound() {
+        // when and then
+        Assertions.assertThrows(ResponseStatusException.class, ()-> locationService.findById("dummy-ud"));
+    }
 }

@@ -18,4 +18,10 @@ public class LocationQueries {
         FROM locations
         WHERE 1 = 1
         """;
+
+    public static final String FIND_BY_ID = """
+        SELECT *
+        FROM locations
+        WHERE location_id = ?
+        """;
 }
