@@ -1,6 +1,9 @@
 package org.example.device.registry.shared;
 
 import org.example.device.registry.Application;
+import org.example.device.registry.web.dto.DeviceRequest;
+import org.example.device.registry.web.dto.DeviceStatus;
+import org.example.device.registry.web.dto.DeviceType;
 import org.example.device.registry.web.dto.LocationRequest;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,8 +69,15 @@ public abstract class IntegrationBase {
 
     protected void clear() {
         jdbcTemplate.update("""
+            DELETE FROM devices;
             DELETE FROM locations;
         """);
+    }
+
+    protected List<Map<String, Object>> getAllDevices() {
+        return jdbcTemplate.queryForList(
+                "SELECT * FROM devices"
+        );
     }
 
     protected List<Map<String, Object>> getAllLocations() {
@@ -78,6 +88,16 @@ public abstract class IntegrationBase {
 
     protected LocationRequest sampleLocation() {
         return sampleLocation("address", "name");
+    }
+
+    protected DeviceRequest sampleDevice(String locationId) {
+        return DeviceRequest.builder()
+                .locationId(locationId)
+                .deviceStatus(DeviceStatus.ACTIVE)
+                .deviceType(DeviceType.EV_CHARGER)
+                .attributes(Map.of("ratedPower", "11.0", "phase", "3"))
+                .meterId("meter-001")
+                .build();
     }
 
     protected LocationRequest sampleLocation(String address, String name) {

@@ -4,7 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 import org.example.device.registry.domain.Location;
-import org.example.device.registry.exception.DatabaseException;
 import org.example.device.registry.service.LocationService;
 import org.example.device.registry.web.dto.LocationRequest;
 import org.example.device.registry.web.dto.LocationResponse;
@@ -13,7 +12,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/v1/locations")
