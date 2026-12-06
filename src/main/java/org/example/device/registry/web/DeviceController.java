@@ -8,10 +8,7 @@ import org.example.device.registry.web.dto.DeviceRequest;
 import org.example.device.registry.web.dto.DeviceResponse;
 import org.example.device.registry.web.mapper.WebMapper;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/devices")
@@ -25,6 +22,13 @@ public class DeviceController {
     public ResponseEntity<DeviceResponse> create(@RequestBody DeviceRequest deviceRequest) {
         log.info("Received create device request");
         Device device = deviceFacade.createDevice(deviceRequest);
+        return ResponseEntity.ok(webMapper.toDeviceResponse(device));
+    }
+
+    @GetMapping("{meterId}")
+    public ResponseEntity<DeviceResponse> getDeviceByMeterId(@PathVariable String meterId) {
+        log.info("Received get device by meterId={}", meterId);
+        Device device = deviceFacade.getByMeterId(meterId);
         return ResponseEntity.ok(webMapper.toDeviceResponse(device));
     }
 }

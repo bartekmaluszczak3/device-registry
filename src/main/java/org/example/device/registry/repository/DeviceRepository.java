@@ -6,4 +6,6 @@ import org.example.device.registry.web.dto.DeviceRequest;
 public interface DeviceRepository {
 
     Device create(DeviceRequest deviceRequest);
+
+    Device getByMeterId(String meterId);
 }

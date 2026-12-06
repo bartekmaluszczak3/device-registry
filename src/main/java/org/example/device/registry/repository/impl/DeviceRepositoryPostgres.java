@@ -62,4 +62,19 @@ public class DeviceRepositoryPostgres implements DeviceRepository {
                         "INSERT did not return the created device"
                 ));
     }
+
+    @Override
+    public Device getByMeterId(String meterId) {
+        log.info("Trying to find device");
+        return jdbc.query(
+                        (Connection connection) -> {
+                            PreparedStatement ps = connection.prepareStatement(DeviceQueries.FIND_BY_METER_ID);
+                            ps.setString(1, meterId);
+                            return ps;
+                        },
+                        deviceMapper
+                ).stream()
+                .findFirst()
+                .orElse(null);
+    }
 }

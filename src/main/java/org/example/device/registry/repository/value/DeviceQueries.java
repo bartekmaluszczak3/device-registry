@@ -10,15 +10,12 @@ public class DeviceQueries {
                 attributes
             )
             VALUES (?, ?, ?, ?, ?::jsonb)
-            RETURNING
-                id,
-                meter_id,
-                device_type,
-                device_status,
-                location_id,
-                version,
-                attributes,
-                created_at,
-                updated_at
+            RETURNING *
+
+            """;
+    public static final String FIND_BY_METER_ID = """
+             SELECT *
+                    FROM devices
+                    WHERE meter_id = ?;
             """;
 }

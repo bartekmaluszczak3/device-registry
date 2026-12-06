@@ -14,4 +14,8 @@ public class DeviceService {
     public Device create(DeviceRequest deviceRequest) {
         return deviceRepository.create(deviceRequest);
     }
+
+    public Device getByMeterId(String meterId) {
+        return deviceRepository.getByMeterId(meterId);
+    }
 }
