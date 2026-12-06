@@ -2,13 +2,13 @@ package org.example.device.registry.facade;
 
 import org.example.device.registry.domain.Device;
 import org.example.device.registry.domain.Location;
+import org.example.device.registry.exception.LocationNotFoundException;
 import org.example.device.registry.service.LocationService;
 import org.example.device.registry.shared.IntegrationBase;
 import org.example.device.registry.web.dto.DeviceRequest;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.server.ResponseStatusException;
 
 public class DeviceFacadeTest extends IntegrationBase {
 
@@ -40,6 +40,6 @@ public class DeviceFacadeTest extends IntegrationBase {
         DeviceRequest deviceRequest = sampleDevice("fake-id");
 
         // when and then
-        Assertions.assertThrows(ResponseStatusException.class, ()-> deviceFacade.createDevice(deviceRequest));
+        Assertions.assertThrows(LocationNotFoundException.class, ()-> deviceFacade.createDevice(deviceRequest));
     }
 }

@@ -62,7 +62,7 @@ public class LocationControllerTest extends IntegrationBase {
     void shouldReturn404WhenLocationIsNotFound() {
         // when
         String url = "/api/v1/locations/fake-id";
-        var response = testRestTemplate.getForEntity(url, LocationResponse.class);
+        var response = testRestTemplate.getForEntity(url, String.class);
 
         Assertions.assertEquals(404, response.getStatusCode().value());
     }

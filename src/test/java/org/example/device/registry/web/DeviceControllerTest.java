@@ -46,7 +46,7 @@ public class DeviceControllerTest extends IntegrationBase {
         DeviceRequest deviceRequest = sampleDevice("dummy");
 
         // when
-        var response = testRestTemplate.postForEntity("/api/v1/devices", deviceRequest, DeviceResponse.class);
+        var response = testRestTemplate.postForEntity("/api/v1/devices", deviceRequest, String.class);
 
         // then
         Assertions.assertEquals(404, response.getStatusCode().value());
